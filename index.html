@@ -126,7 +126,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 h1 .hl{background:linear-gradient(90deg,#ffe51a,#00c2a8,#ffe51a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 3s linear infinite}
 @keyframes gradMove{to{background-position:200% 0}}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}h1,h2,h3,#loader .logo{font-family:'Fraunces',serif;letter-spacing:-.5px}h1{font-weight:900}h2{font-weight:700}</style>
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}h1,h2,h3,#loader .logo{font-family:'Fraunces',serif;letter-spacing:-.5px}h1{font-weight:900}h2{font-weight:700}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.sample{border-radius:18px;padding:22px;color:#171717;min-height:170px;position:relative;overflow:hidden;transition:transform .35s}
+.sample:hover{transform:translateY(-8px) rotate(-1deg)}
+.sample h3{margin:8px 0 6px}.sample .tag{background:#171717;color:#ffe51a;padding:4px 10px;border-radius:99px;font-size:.75rem;font-weight:800}
+.ba{position:relative;border-radius:20px;overflow:hidden;margin-top:24px;border:2px solid #eee}
+.ba .side{padding:34px 22px;min-height:190px}
+.ba .before{background:#f1f1f1;color:#777}
+.ba .after{position:absolute;inset:0;background:linear-gradient(120deg,#ffe51a,#00c2a8);color:#171717;clip-path:inset(0 0 0 50%)}
+.ba input{width:100%;accent-color:#00a88f;margin-top:12px}
+.pricebox{background:#171717;color:#fff;border-radius:22px;padding:34px 24px;text-align:center;margin-top:24px}
+.pricebox .amt{font-size:2.6rem;font-weight:900;color:#ffe51a;font-family:'Fraunces',serif}
+</style>
 </head>
 <body>
 <div id="loader"><div class="logo">PRIME<span>VIA</span></div><div class="bar"><i></i></div></div><div id="progress"></div><div id="glow"></div>
@@ -231,6 +243,22 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}h1,h2,h3,#loader .logo
   </div>
 </section>
 
+
+<section id="samples"><div class="wrap">
+<div class="kicker">Sample styles</div><h2>Imagine your business like this</h2>
+<p class="sub">Sample design styles — your website will be made with your own name, photos and colours.</p>
+<div class="gallery">
+<div class="sample" style="background:linear-gradient(135deg,#ffe9c9,#ffb35c)"><span class="tag">SAMPLE</span><h3>🍽️ Restaurant Style</h3><p>Menu, banana-leaf photos, table booking on WhatsApp.</p></div>
+<div class="sample" style="background:linear-gradient(135deg,#ffd6e8,#ff8fb8)"><span class="tag">SAMPLE</span><h3>👗 Textile Style</h3><p>New collections, saree photos, online order enquiry.</p></div>
+<div class="sample" style="background:linear-gradient(135deg,#d8f3dc,#74c69d)"><span class="tag">SAMPLE</span><h3>🛋️ Furniture Style</h3><p>Sofa and bed collections, showroom directions, call button.</p></div>
+</div>
+<div class="ba" id="ba">
+<div class="side before"><h3>😕 Without a website</h3><p>Only a directory listing. No photos, no collections, no trust.</p></div>
+<div class="side after" id="baAfter"><h3>🚀 With Primevia</h3><p>Your own professional website — photos, offers, WhatsApp, Google Maps.</p></div>
+</div>
+<input type="range" min="0" max="100" value="50" oninput="document.getElementById('baAfter').style.clipPath='inset(0 0 0 '+this.value+'%)'" aria-label="Before after slider">
+<div class="pricebox"><div>Professional business website</div><div class="amt">Starting ₹3,999</div><p>Clear quote before work starts. No hidden charges.</p></div>
+</div></section>
 <section id="process">
   <div class="wrap">
     <div class="kicker">How it works</div>
