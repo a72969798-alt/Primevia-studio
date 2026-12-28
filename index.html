@@ -101,9 +101,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .grid .card.in:hover,.steps .step.in:hover{transform:translateY(-6px) rotate(-.5deg)}
 .trust div{animation:rise .8s ease both}
 .trust div:nth-child(2){animation-delay:.15s}.trust div:nth-child(3){animation-delay:.3s}.trust div:nth-child(4){animation-delay:.45s}
+
+/* extra animations 28dec */
+#loader{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .logo{font-size:2rem;font-weight:900;letter-spacing:2px;animation:pulseLogo 1s ease-in-out infinite alternate}
+#loader .logo span{color:#00a88f}
+#loader .bar{width:180px;height:8px;background:#eee;border-radius:99px;overflow:hidden}
+#loader .bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,#ffe51a,#00c2a8);border-radius:99px;animation:loadSlide 1s ease-in-out infinite alternate}
+@keyframes pulseLogo{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes loadSlide{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
+#progress{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,#ffe51a,#00c2a8);z-index:9998}
+#glow{position:fixed;width:260px;height:260px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,229,26,.35),transparent 65%);transform:translate(-50%,-50%);z-index:1}
+.typing{color:#00a88f;font-weight:800}
+.typing:after{content:'|';animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.card,.step{transition:transform .35s,box-shadow .35s}
+.card:hover,.step:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 18px 34px rgba(0,168,143,.18)}
+.num{animation:bounceNum 2.2s ease-in-out infinite}
+@keyframes bounceNum{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.chip{animation:chipFloat 3s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:.4s}.chip:nth-child(3){animation-delay:.8s}
+@keyframes chipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+h1 .hl{background:linear-gradient(90deg,#ffe51a,#00c2a8,#ffe51a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 3s linear infinite}
+@keyframes gradMove{to{background-position:200% 0}}
 </style>
 </head>
 <body>
+<div id="loader"><div class="logo">PRIME<span>VIA</span></div><div class="bar"><i></i></div></div><div id="progress"></div><div id="glow"></div>
 <div class="hero">
   <div class="wrap">
     <a class="logo" href="#" style="margin-bottom:44px"><span class="mark">P</span>Primevia<span>Studio</span></a>
@@ -251,6 +276,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('section .wrap,.grid .card,.steps .step').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+</script>
+
+<script>
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),700));
+setTimeout(()=>document.getElementById('loader').classList.add('done'),2500);
+addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+addEventListener('pointermove',e=>{const g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+const words=['restaurants','textile shops','furniture showrooms','mobile shops','your business'];let wi=0,ci=0,del=false;
+const t=document.createElement('p');t.innerHTML='Websites for <span class="typing"></span>';t.style.cssText='font-size:1.15rem;font-weight:700;margin-top:14px';
+const hero=document.querySelector('h1');if(hero){hero.after(t);const el=t.querySelector('.typing');
+setInterval(()=>{const w=words[wi];ci+=del?-1:1;el.textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;ci=w.length+8}else if(del&&ci<=0){del=false;wi=(wi+1)%words.length;ci=0}},del?45:85)}
 </script>
 </body>
 </html>
