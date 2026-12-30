@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a72969798-alt.github.io/Primevia-studio/sitemap.xml

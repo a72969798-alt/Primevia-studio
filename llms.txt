@@ -1,0 +1,16 @@
+# Primevia Studio
+
+> Primevia Studio builds fast, professional, mobile-first websites for shops and growing businesses in Cuddalore, Chidambaram, Villupuram and across Tamil Nadu, India. Starting at ₹3,999.
+
+## Services
+- Business website design for shops and growing businesses
+- Frontend and backend development with database connection
+- Motion graphics and animation
+- Maps and directions, hosting setup, maintenance and support
+
+## Contact
+- Email: a72969798@gmail.com
+- Website: https://a72969798-alt.github.io/Primevia-studio/
+
+## Completed work
+- Monika Mobile Sales and Service, Cuddalore: https://a72969798-alt.github.io/Monika-shop/
